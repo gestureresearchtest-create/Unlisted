@@ -1,0 +1,21 @@
+version: 1
+applications:
+  - appRoot: apps/web-platform
+    frontend:
+      phases:
+        preBuild:
+          commands:
+            # Install dependencies from root for monorepo support
+            - cd ../.. && npm ci
+        build:
+          commands:
+            # Run build from within the app directory
+            - npm run build
+      artifacts:
+        baseDirectory: .next
+        files:
+          - '**/*'
+      cache:
+        paths:
+          - .next/cache/**/*
+          - ../../node_modules/**/*
