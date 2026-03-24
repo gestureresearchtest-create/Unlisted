@@ -9,13 +9,18 @@ out/
 dist/
 build/
 
-# Environment files (NEVER commit secrets)
+# Environment files (NEVER commit real secrets)
 .env
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
-*.env
+# Exclude all nested real .env files
+*/.env
+*/*/.env
+# But keep example templates (safe to commit)
+!.env.example
+!**/.env.example
 
 # Credentials and secrets (NEVER commit these)
 client_secret*.json
@@ -71,9 +76,3 @@ coverage/
 # Misc
 stdout.txt
 ~$*
-
-# Text files (documents, logs, generated content)
-*.txt
-# Exception: keep requirements.txt for Python
-!requirements.txt
-!**/requirements.txt
